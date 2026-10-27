@@ -120,6 +120,8 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 
 /* Stations */
 .stops { padding-top: clamp(80px, 9vw, 128px); }
+/* The hub sign rises above the section top; the extra margin keeps its code plate clear of the next-stop bar after a jump */
+.stop { scroll-margin-top: 32px; }
 .stop { --c: var(--work); --lh: calc(var(--t-h2) * 1.02); display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: clamp(16px, 3vw, 40px); }
 .line-work { --c: var(--work); }
 .line-edu { --c: var(--edu); }
@@ -144,14 +146,35 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .facts li { position: relative; padding-left: 30px; }
 .facts li::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 15px; height: 15px; border-radius: 4px; border: 4px solid var(--c); background: #fff; }
 .facts strong { font-weight: 800; }
+/* Stack and screenshot share the second column, so a station with both stays as short as one with facts alone */
+.side { display: flex; flex-direction: column; gap: 32px; }
+.cols { container: cols / inline-size; }
+/* When facts and side stack into one column, the stack sits beside the screenshot; the caption gives way
+   there (the image's alt text carries it) so CardCata stays no taller than JPMorgan Chase's stop */
+@container cols (max-width: 791px) {
+  .side { flex-direction: row; align-items: flex-start; gap: 28px; }
+  .side .transfers { flex: 1; min-width: 0; }
+  .side .shot { flex: none; }
+  .side .shot figcaption { display: none; }
+}
+@container cols (max-width: 600px) {
+  .side { gap: 20px; }
+  .side .shot img { max-width: 120px; border-radius: 10px; }
+}
+/* Phones: no room beside the stack, and a thumbnail of a phone screen says little at this size;
+   the stack stays and cardcata.com is linked in the meta line above */
+@container cols (max-width: 380px) {
+  .side .shot { display: none; }
+}
 .transfers-label { margin: 0 0 12px; font-weight: 700; }
 .transfers ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
 .transfers li { display: inline-flex; align-items: center; padding: 7px 12px 4px; background: var(--sign); color: #fff; font-size: var(--t-small); font-weight: 600; border-radius: 4px; }
 .local { --lh: calc(var(--t-h3) * 1.02); }
 .local h2 { font-size: var(--t-h3); }
-.shot { margin: 0; }
-.shot img { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 14px; background: var(--tint); }
-.shot figcaption { margin-top: 10px; font-size: var(--t-small); color: var(--ink-2); max-width: 300px; }
+/* The screenshot stays small beside its caption so CardCata never outweighs JPMorgan Chase's stop */
+.shot { margin: 0; display: flex; align-items: flex-end; gap: 16px; }
+.shot img { display: block; width: 100%; max-width: 168px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 14px; background: var(--tint); }
+.shot figcaption { margin: 0; font-size: var(--t-small); color: var(--ink-2); max-width: 24ch; }
 .edu-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 56px; margin-top: 28px; }
 .edu-row h3 { --lhf: 1.15; margin: 0; font-size: var(--t-h3); font-weight: 800; letter-spacing: -0.02em; line-height: var(--lhf); display: flex; align-items: flex-start; gap: 14px; }
 .edu-row h3 .sn { width: 40px; margin-top: calc((var(--lhf) * 1em - 40px) / 2); }
@@ -210,12 +233,12 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   [data-reveal="pending"] .rail .mark { transform: scale(0.3); }
 }
 
+/* While the route numbers show, the bar drops "Next" below 1080px so the current name never truncates */
+@media (min-width: 901px) and (max-width: 1080px) {
+  .ns-next { display: none; }
+}
 @media (max-width: 900px) {
   .ns-routes { display: none; }
-  /* Stacked layouts: keep CardCata's screenshot small so the stop stays lighter than JPMorgan's */
-  .shot { display: flex; align-items: flex-end; gap: 16px; }
-  .shot img { max-width: 168px; }
-  .shot figcaption { margin: 0; max-width: 24ch; }
 }
 /* Between 901 and 1080px the drawn map stays, with labels set larger so they scale down to reading size */
 @media (min-width: 901px) and (max-width: 1080px) {
@@ -230,12 +253,12 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   .map-list li { --c: var(--work); position: relative; padding: 4px 0 26px 56px; }
   .map-list li.ml-edu { --c: var(--edu); }
   .map-list li.ml-prod { --c: var(--prod); }
-  .map-list li::before { content: ""; position: absolute; left: 14px; top: 18px; bottom: -18px; width: 8px; background: var(--c); }
+  /* Each segment takes the colour of the older station it leads down to, as on the drawn map */
+  .map-list li::before { content: ""; position: absolute; left: 14px; top: 18px; bottom: -18px; width: 8px; background: var(--seg, var(--c)); }
   .map-list li:last-child::before { display: none; }
   .map-list .ml-mark { position: absolute; left: 0; top: 0; width: 36px; }
   /* CardCata is a branch: the green trunk runs past it and an orange stub leads to its station */
   .map-list li.ml-prod { padding-left: 96px; }
-  .map-list li.ml-prod::before { background: var(--work); }
   .map-list li.ml-prod .ml-mark { left: 44px; }
   .map-list li.ml-prod > a::before { content: ""; position: absolute; left: 18px; top: 14px; width: 28px; height: 8px; background: var(--prod); }
   .map-list a { font-weight: 800; text-decoration: none; color: #fff; }
@@ -266,6 +289,21 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   .rail .hub.mark, .local .rail .hub.mark { --w: 44px; }
   .ns-next { display: none; }
   .ns-home { display: none; }
+  /* The lit station number already says "now"; tighter gaps leave the station name room on phones */
+  .ns-now .ns-label { display: none; }
+  .ns-inner { gap: 10px 12px; }
+}
+@media (max-width: 420px) {
+  .ns-now { font-size: var(--t-small); }
+}
+@media (max-width: 380px) {
+  .ns-mark .sn { width: 36px; }
+  .ns-mail { padding: 3px 14px 0; }
+}
+@media (max-width: 340px) {
+  .ns-inner { gap: 8px; }
+  .ns-mark .sn { width: 32px; }
+  .ns-mail { padding: 3px 12px 0; height: 36px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

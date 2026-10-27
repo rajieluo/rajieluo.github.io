@@ -136,6 +136,7 @@ export const stations: Station[] = [
         "233 merged pull requests and about 1,150 tests behind GitHub Actions CI, built with parallel Claude Code agents grounded by CLAUDE.md and AGENTS.md guides.",
       ],
     ],
+    stack: ["TypeScript", "React Native (Expo)", "Express", "PostgreSQL", "AWS ECS/Fargate", "ONNX Runtime"],
     image: {
       src: asset("/cardcata-shows.jpg"),
       alt: "CardCata shows list with upcoming card shows in Texas",

@@ -2,6 +2,7 @@
 // Each station carries its JR-style station number; JPMorgan Chase, where Roger is now, is the
 // hub with its three-letter code. Desktop gets the drawn map; phones get the same route as a list.
 
+import type { CSSProperties } from "react";
 import type { Line } from "@/app/content";
 import { HUB_CENTRE, HubSign, StationNumber } from "@/components/Signs";
 
@@ -14,7 +15,7 @@ const segments: Seg[] = [
   { d: "M680 180 H790 L830 120", line: "edu", delay: 0.5 },
   { d: "M748 180 V236", line: "work", delay: 0.62 },
   { d: "M830 120 H1180", line: "work", delay: 0.75 },
-  { d: "M1080 120 L1120 176 H1176", line: "prod", delay: 1.05 },
+  { d: "M1080 120 L1120 176 H1172", line: "prod", delay: 1.05 },
 ];
 
 type Stop = {
@@ -33,19 +34,21 @@ type Stop = {
 };
 
 const stops: Stop[] = [
-  { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", x: 70, y: 180, line: "edu", number: "01", size: 44, label: { x: 48, nameY: 230, detailY: 252 }, delay: 0.1 },
-  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", x: 440, y: 120, line: "work", number: "01", size: 44, label: { x: 418, nameY: 82, detailY: 60 }, delay: 0.35 },
-  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022", x: 680, y: 180, line: "edu", number: "02", size: 44, label: { x: 702, nameY: 230, detailY: 252, end: true }, delay: 0.6 },
-  { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, line: "work", number: "02", size: 36, label: { x: 776, nameY: 236, detailY: 257 }, delay: 0.72 },
-  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", x: 830, y: 120, line: "work", number: "03", size: 58, label: { x: 801, nameY: 62, detailY: 40, big: true }, delay: 0.85, hub: "JPM" },
-  { href: "#cardcata", name: "CardCata", detail: "Project, 2026", x: 1176, y: 176, line: "prod", number: "01", size: 44, label: { x: 1198, nameY: 230, detailY: 252, end: true }, delay: 1.25 },
+  { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", x: 70, y: 180, line: "edu", number: "01", size: 50, label: { x: 45, nameY: 232, detailY: 254 }, delay: 0.1 },
+  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", x: 440, y: 120, line: "work", number: "01", size: 50, label: { x: 415, nameY: 80, detailY: 58 }, delay: 0.35 },
+  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022", x: 680, y: 180, line: "edu", number: "02", size: 50, label: { x: 705, nameY: 232, detailY: 254, end: true }, delay: 0.6 },
+  { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, line: "work", number: "02", size: 42, label: { x: 781, nameY: 236, detailY: 257 }, delay: 0.72 },
+  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", x: 830, y: 120, line: "work", number: "03", size: 64, label: { x: 798, nameY: 54, detailY: 32, big: true }, delay: 0.85, hub: "JPM" },
+  { href: "#cardcata", name: "CardCata", detail: "Project, 2026", x: 1172, y: 176, line: "prod", number: "01", size: 50, label: { x: 1197, nameY: 232, detailY: 254, end: true }, delay: 1.25 },
 ];
 
-const listStops: { href: string; name: string; detail: string; line: Line; number: string }[] = [
-  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", line: "work", number: "03" },
-  { href: "#cardcata", name: "CardCata", detail: "Founder, 2026 to now", line: "prod", number: "01" },
-  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022, with an Amazon internship", line: "edu", number: "02" },
-  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", line: "work", number: "01" },
+// Newest first. `seg` is the colour of the trunk segment below a stop: the line of the older
+// station it leads down to, matching the drawn map (CardCata's row carries the trunk past its branch).
+const listStops: { href: string; name: string; detail: string; line: Line; number: string; seg?: Line }[] = [
+  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", line: "work", number: "03", seg: "edu" },
+  { href: "#cardcata", name: "CardCata", detail: "Founder, 2026 to now", line: "prod", number: "01", seg: "edu" },
+  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022, with an Amazon internship", line: "edu", number: "02", seg: "work" },
+  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", line: "work", number: "01", seg: "edu" },
   { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", line: "edu", number: "01" },
 ];
 
@@ -87,7 +90,7 @@ export default function CareerMap() {
       </svg>
       <ol className="map-list" aria-label="Career map">
         {listStops.map((s) => (
-          <li key={s.name} className={`ml-${s.line}`}>
+          <li key={s.name} className={`ml-${s.line}`} style={s.seg ? ({ "--seg": colour[s.seg] } as CSSProperties) : undefined}>
             <StationNumber line={s.line} number={s.number} className="ml-mark" />
             <a href={s.href}>{s.name}</a>
             <span>{s.detail}</span>

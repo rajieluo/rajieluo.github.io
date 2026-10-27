@@ -32,9 +32,19 @@ export default function NextStopBar({ stops, email }: { stops: Stop[]; email: st
       { rootMargin: "-30% 0px -65% 0px" },
     );
     sections.forEach((s) => stopIo.observe(s));
+    // Past the last station (skills key, contact), keep the last stop lit rather than a stale one
+    const after = Array.from(document.querySelectorAll<HTMLElement>(".key, .end"));
+    const afterIo = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) setCurrent(stops.length - 1);
+      },
+      { rootMargin: "-30% 0px -65% 0px" },
+    );
+    after.forEach((el) => afterIo.observe(el));
     return () => {
       signIo.disconnect();
       stopIo.disconnect();
+      afterIo.disconnect();
     };
   }, [stops]);
 

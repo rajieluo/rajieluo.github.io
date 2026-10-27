@@ -105,21 +105,25 @@ export default function Home() {
                       ))}
                     </ul>
                   )}
-                  {s.stack && (
-                    <div className="transfers">
-                      <p className="transfers-label">Built with</p>
-                      <ul>
-                        {s.stack.map((t) => (
-                          <li key={t}>{t}</li>
-                        ))}
-                      </ul>
+                  {(s.stack || s.image) && (
+                    <div className="side">
+                      {s.stack && (
+                        <div className="transfers">
+                          <p className="transfers-label">Built with</p>
+                          <ul>
+                            {s.stack.map((t) => (
+                              <li key={t}>{t}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {s.image && (
+                        <figure className="shot">
+                          <Image src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} />
+                          <figcaption>{s.image.caption}</figcaption>
+                        </figure>
+                      )}
                     </div>
-                  )}
-                  {s.image && (
-                    <figure className="shot">
-                      <Image src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} />
-                      <figcaption>{s.image.caption}</figcaption>
-                    </figure>
                   )}
                 </div>
               )}
