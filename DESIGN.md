@@ -186,8 +186,8 @@ Rounded squares from JR signage: station numbers (14 of 100 units at the corner)
 - **Focus:** a 3px Chuo orange outline, 3px offset, following the shape.
 
 ### Station numbers (signature symbol)
-- **Style:** a rounded square with an 11% frame in the line colour, white inside, the two-letter line code (RW work, RE education, RP product; R for Roger's railway, as J is for JR) over a two-digit stop number, both in Ink 800. A square with the line code alone is the line symbol, used for the Education section, which covers two schools.
-- **Numbering:** stops are numbered along their own line in the order they happened: RE 01 Penn, RE 02 Carnegie Mellon; RW 01 SBB, RW 02 Amazon, RW 03 JPMorgan Chase; RP 01 CardCata.
+- **Style:** a rounded square with an 11% frame in the line colour, white inside, the two-letter line code (WO work, ED education, PR product, as JY is JR's Yamanote line) over a two-digit stop number, both in Ink 800. A square with the line code alone is the line symbol, used for the Education section, which covers two schools.
+- **Numbering:** stops are numbered along their own line in the order they happened: ED 01 Penn, ED 02 Carnegie Mellon; WO 01 SBB, WO 02 Amazon, WO 03 JPMorgan Chase; PR 01 CardCata.
 - **Placement:** on the sign (44px links), on the rail at each section (56px; 44px for small stops; 38px on phones), before each school name (40px), on the map (44 units; Amazon 36), in the phone route list (36px) and in the next-stop bar (40px "now", 36px links).
 - **States:** linked numbers scale to 1.08 on hover; in the next-stop bar the current stop gets a 2px white outline.
 

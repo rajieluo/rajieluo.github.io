@@ -6,7 +6,7 @@ A one-page portfolio built with Next.js 16 (App Router) as a static site. The ca
 
 Every word on the page lives in [`app/content.ts`](app/content.ts): your name and lead line, each station (role, dates, summary, results, stack), skills, and contact links. Bold runs inside a result are written as `{ b: "..." }`.
 
-The symbols follow Tokyo's JR East signage. Each station has a line (`work`, `edu` or `prod`), a two-digit stop `number` on that line, and, for employers, a three-letter `code`. The page draws them as JR station numbers (a square framed in the line colour, line code over stop number: RW 03) and hub signs (the code on a black plate above the number). The line codes are set in `lineCode` at the top of the file.
+The symbols follow Tokyo's JR East signage. Each station has a line (`work`, `edu` or `prod`), a two-digit stop `number` on that line, and, for employers, a three-letter `code`. The page draws them as JR station numbers (a square framed in the line colour, line code over stop number: WO 03) and hub signs (the code on a black plate above the number). The line codes are set in `lineCode` at the top of the file.
 
 Files you may want to swap:
 

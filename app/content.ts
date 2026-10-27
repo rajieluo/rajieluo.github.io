@@ -2,8 +2,8 @@
 
 export type Line = "work" | "edu" | "prod";
 
-/** JR-style line codes: R for Roger's railway, then the line (Work, Education, Product). */
-export const lineCode: Record<Line, string> = { work: "RW", edu: "RE", prod: "RP" };
+/** JR-style two-letter line codes: WOrk, EDucation, PRoduct. */
+export const lineCode: Record<Line, string> = { work: "WO", edu: "ED", prod: "PR" };
 
 /** Files in public/ need the site's base path when it is served under a sub-path. */
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
@@ -14,7 +14,7 @@ export type Rich = (string | { b: string })[];
 export type Station = {
   id: string;
   line: Line;
-  /** Two-digit stop number on its line, as on a JR station number (RW 03). Omitted: the line symbol alone. */
+  /** Two-digit stop number on its line, as on a JR station number (WO 03). Omitted: the line symbol alone. */
   number?: string;
   /** Three-letter station code, shown on a hub sign above the station number (JR's TYO, SJK). */
   code?: string;
