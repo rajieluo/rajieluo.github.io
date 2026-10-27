@@ -157,13 +157,13 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   .side .shot { flex: none; }
   .side .shot figcaption { display: none; }
 }
-@container cols (max-width: 600px) {
+@container cols (max-width: 640px) {
   .side { gap: 20px; }
   .side .shot img { max-width: 120px; border-radius: 10px; }
 }
 /* Phones: no room beside the stack, and a thumbnail of a phone screen says little at this size;
    the stack stays and cardcata.com is linked in the meta line above */
-@container cols (max-width: 380px) {
+@container cols (max-width: 500px) {
   .side .shot { display: none; }
 }
 .transfers-label { margin: 0 0 12px; font-weight: 700; }
@@ -237,6 +237,9 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 @media (min-width: 901px) and (max-width: 1080px) {
   .ns-next { display: none; }
 }
+@media (min-width: 761px) and (max-width: 800px) {
+  .ns-next { display: none; }
+}
 @media (max-width: 900px) {
   .ns-routes { display: none; }
 }
@@ -260,7 +263,7 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   /* CardCata is a branch: the green trunk runs past it and an orange stub leads to its station */
   .map-list li.ml-prod { padding-left: 96px; }
   .map-list li.ml-prod .ml-mark { left: 44px; }
-  .map-list li.ml-prod > a::before { content: ""; position: absolute; left: 18px; top: 14px; width: 28px; height: 8px; background: var(--prod); }
+  .map-list li.ml-prod > a::before { content: ""; position: absolute; left: 18px; top: 8px; width: 28px; height: 8px; background: var(--prod); }
   .map-list a { font-weight: 800; text-decoration: none; color: #fff; }
   .map-list a:hover { color: #ffbfa6; }
   .map-list span { display: block; font-size: var(--t-small); color: var(--sign-2); }

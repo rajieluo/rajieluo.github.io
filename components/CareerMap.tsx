@@ -37,15 +37,16 @@ const stops: Stop[] = [
   { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", x: 70, y: 180, line: "edu", number: "01", size: 50, label: { x: 45, nameY: 232, detailY: 254 }, delay: 0.1 },
   { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", x: 440, y: 120, line: "work", number: "01", size: 50, label: { x: 415, nameY: 80, detailY: 58 }, delay: 0.35 },
   { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022", x: 680, y: 180, line: "edu", number: "02", size: 50, label: { x: 705, nameY: 232, detailY: 254, end: true }, delay: 0.6 },
-  { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, line: "work", number: "02", size: 42, label: { x: 781, nameY: 236, detailY: 257 }, delay: 0.72 },
+  { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, line: "work", number: "02", size: 46, label: { x: 781, nameY: 236, detailY: 257 }, delay: 0.72 },
   { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", x: 830, y: 120, line: "work", number: "03", size: 64, label: { x: 798, nameY: 54, detailY: 32, big: true }, delay: 0.85, hub: "JPM" },
   { href: "#cardcata", name: "CardCata", detail: "Project, 2026", x: 1172, y: 176, line: "prod", number: "01", size: 50, label: { x: 1197, nameY: 232, detailY: 254, end: true }, delay: 1.25 },
 ];
 
-// Newest first. `seg` is the colour of the trunk segment below a stop: the line of the older
-// station it leads down to, matching the drawn map (CardCata's row carries the trunk past its branch).
+// Newest first. `seg` is the colour of the trunk segment below a stop: the line of the older station
+// it leads down to, matching the drawn map. The exception is JPMorgan Chase: as on the map, the green
+// work line runs on to the CardCata junction, and the trunk turns blue only below the branch.
 const listStops: { href: string; name: string; detail: string; line: Line; number: string; seg?: Line }[] = [
-  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", line: "work", number: "03", seg: "edu" },
+  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", line: "work", number: "03", seg: "work" },
   { href: "#cardcata", name: "CardCata", detail: "Founder, 2026 to now", line: "prod", number: "01", seg: "edu" },
   { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022, with an Amazon internship", line: "edu", number: "02", seg: "work" },
   { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", line: "work", number: "01", seg: "edu" },

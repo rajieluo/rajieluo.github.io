@@ -16,7 +16,8 @@ export default function NextStopBar({ stops, email }: { stops: Stop[]; email: st
 
   useEffect(() => {
     const sign = document.getElementById("sign");
-    const signIo = new IntersectionObserver(([e]) => setVisible(!e.isIntersecting), { threshold: 0 });
+    // The bar arrives once less than its own height of the sign remains, so a jump that leaves a sliver of sign still gets it
+    const signIo = new IntersectionObserver(([e]) => setVisible(!e.isIntersecting), { threshold: 0, rootMargin: "-72px 0px 0px 0px" });
     if (sign) signIo.observe(sign);
 
     const sections = stops.map((s) => document.getElementById(s.id)).filter(Boolean) as HTMLElement[];
