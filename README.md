@@ -1,36 +1,40 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Roger Luo, portfolio
 
-## Getting Started
+A one-page portfolio built with Next.js 16 (App Router) as a static site. The career is drawn as a transit line: each job is a station, and CardCata is a branch off the JPMorgan Chase stop.
 
-First, run the development server:
+## Edit the content
+
+Every word on the page lives in [`app/content.ts`](app/content.ts): your name and lead line, each station (role, dates, summary, results, stack), skills, and contact links. Bold runs inside a result are written as `{ b: "..." }`.
+
+Files you may want to swap:
+
+- `public/Roger_Luo_Resume.pdf`: the résumé the download buttons serve.
+- `public/cardcata-shows.jpg`: the CardCata screenshot.
+- `app/icon.svg`: the browser-tab icon.
+
+The career map on the first screen is drawn in [`components/CareerMap.tsx`](components/CareerMap.tsx). Station positions are in SVG coordinates (the map is 1200 wide); below 1080px wide the same route shows as a vertical list.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # writes the static site to out/
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Deploy
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run build` produces plain HTML, CSS and JS in `out/`, so any static host works:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Vercel or Netlify:** import the repo; the build command is `npm run build` and the output folder is `out`.
+- **GitHub Pages at your own domain or `<user>.github.io`:** publish the `out/` folder.
+- **GitHub Pages under a project path** (`<user>.github.io/portfolio`): add `basePath: "/portfolio"` to `next.config.ts` first, then publish `out/`.
 
-## Learn More
+## How it is built
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `app/page.tsx` composes the page from `app/content.ts`.
+- `components/NextStopBar.tsx` is the bar that appears after the first screen and names the current and next station.
+- `components/Reveal.tsx` brings each section in once as it enters the screen. Content is visible by default, so nothing stays hidden without JavaScript, and everything is still for visitors who turn on reduced motion.
+- Styles are in `app/globals.css`; the design decisions are recorded in `DESIGN.md`.
+- The font is Overpass, self-hosted from `app/fonts/` (SIL Open Font License).
