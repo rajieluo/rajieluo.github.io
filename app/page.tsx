@@ -3,6 +3,7 @@ import Image from "next/image";
 import CareerMap from "@/components/CareerMap";
 import NextStopBar from "@/components/NextStopBar";
 import Reveal from "@/components/Reveal";
+import { HubSign, StationNumber } from "@/components/Signs";
 import { person, skills, stations, type Rich } from "./content";
 
 const order = (i: number) => ({ "--i": i }) as CSSProperties;
@@ -16,7 +17,7 @@ function RichText({ parts }: { parts: Rich }) {
 }
 
 export default function Home() {
-  const stops = stations.map(({ id, short, bullet, line }) => ({ id, short, bullet, line }));
+  const stops = stations.map(({ id, short, line, number }) => ({ id, short, line, number }));
   const byId = Object.fromEntries(stations.map((s) => [s.id, s]));
 
   return (
@@ -32,8 +33,8 @@ export default function Home() {
             <ul className="routes">
               {stations.map((s) => (
                 <li key={s.id}>
-                  <a className={`bullet b-${s.line}`} href={`#${s.id}`} aria-label={s.short}>
-                    {s.bullet}
+                  <a className="route" href={`#${s.id}`} aria-label={s.short} title={s.short}>
+                    <StationNumber line={s.line} number={s.number} />
                   </a>
                 </li>
               ))}
@@ -66,13 +67,14 @@ export default function Home() {
             aria-labelledby={`${s.id}-h`}
           >
             <div className="rail" aria-hidden="true">
-              <span className={`dot${s.interchange ? " big" : ""}`} />
+              {s.code ? (
+                <HubSign className="mark" code={s.code} line={s.line} number={s.number} />
+              ) : (
+                <StationNumber className="mark" line={s.line} number={s.number} />
+              )}
             </div>
             <div className="body">
               <h2 id={`${s.id}-h`} className="rv" style={order(0)}>
-                <span className={`bullet b-${s.line}`} aria-hidden="true">
-                  {s.bullet}
-                </span>
                 {s.name}
               </h2>
               {(s.role || s.when) && (
@@ -125,7 +127,10 @@ export default function Home() {
                 <div className="edu-row rv" style={order(1)}>
                   {s.schools.map((sc) => (
                     <div key={sc.name}>
-                      <h3>{sc.name}</h3>
+                      <h3>
+                        <StationNumber line={s.line} number={sc.number} />
+                        {sc.name}
+                      </h3>
                       <p>{sc.detail}</p>
                     </div>
                   ))}
@@ -148,11 +153,12 @@ export default function Home() {
             {skills.map((k) => (
               <div key={k.title}>
                 <h3>{k.title}</h3>
-                <ul className="used" aria-label={`Used at ${k.usedAt.map((id) => byId[id].short).join(", ")}`}>
+                <ul className="used" aria-label="Used at">
                   {k.usedAt.map((id) => (
                     <li key={id}>
-                      <a className={`bullet bullet-sm b-${byId[id].line}`} href={`#${id}`} aria-label={byId[id].short}>
-                        {byId[id].bullet}
+                      <a className="code" href={`#${id}`} title={byId[id].short}>
+                        {byId[id].code}
+                        <span className="sr-only"> ({byId[id].short})</span>
                       </a>
                     </li>
                   ))}

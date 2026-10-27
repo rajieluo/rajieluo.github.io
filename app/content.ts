@@ -2,6 +2,9 @@
 
 export type Line = "work" | "edu" | "prod";
 
+/** JR-style line codes: R for Roger's railway, then the line (Work, Education, Product). */
+export const lineCode: Record<Line, string> = { work: "RW", edu: "RE", prod: "RP" };
+
 /** Files in public/ need the site's base path when it is served under a sub-path. */
 const asset = (path: string) => `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 
@@ -10,8 +13,11 @@ export type Rich = (string | { b: string })[];
 
 export type Station = {
   id: string;
-  bullet: string;
   line: Line;
+  /** Two-digit stop number on its line, as on a JR station number (RW 03). Omitted: the line symbol alone. */
+  number?: string;
+  /** Three-letter station code, shown on a hub sign above the station number (JR's TYO, SJK). */
+  code?: string;
   /** Full name used as the section heading. */
   name: string;
   /** Short name used on the map and in the next-stop bar. */
@@ -23,10 +29,8 @@ export type Station = {
   summary?: string;
   facts?: Rich[];
   stack?: string[];
-  schools?: { name: string; detail: string }[];
+  schools?: { name: string; detail: string; number: string }[];
   image?: { src: string; alt: string; caption: string; width: number; height: number };
-  /** The stop where Roger is now: drawn as an interchange. */
-  interchange?: boolean;
   /** A small stop: shorter section. */
   local?: boolean;
 };
@@ -42,14 +46,14 @@ export const person = {
 export const stations: Station[] = [
   {
     id: "jpmorgan",
-    bullet: "J",
     line: "work",
+    number: "03",
+    code: "JPM",
     name: "JPMorgan Chase & Co.",
     short: "JPMorgan Chase",
     role: "Senior Software Engineer",
     place: "Plano, TX",
     when: "May 2023 to now",
-    interchange: true,
     summary: "Loan servicing, document platforms and cloud migrations for a regulated bank.",
     facts: [
       [
@@ -75,8 +79,9 @@ export const stations: Station[] = [
   },
   {
     id: "sbb",
-    bullet: "S",
     line: "work",
+    number: "01",
+    code: "SBB",
     name: "SBB Research Group",
     short: "SBB Research Group",
     role: "Software Engineer",
@@ -95,8 +100,9 @@ export const stations: Station[] = [
   },
   {
     id: "amazon",
-    bullet: "A",
     line: "work",
+    number: "02",
+    code: "AMZ",
     name: "Amazon",
     short: "Amazon",
     role: "Software Development Engineer Intern",
@@ -107,8 +113,9 @@ export const stations: Station[] = [
   },
   {
     id: "cardcata",
-    bullet: "C",
     line: "prod",
+    number: "01",
+    code: "CCT",
     name: "CardCata",
     short: "CardCata",
     role: "Founder and full-stack engineer",
@@ -139,13 +146,12 @@ export const stations: Station[] = [
   },
   {
     id: "education",
-    bullet: "E",
     line: "edu",
     name: "Education",
     short: "Education",
     schools: [
-      { name: "Carnegie Mellon University", detail: "Master of Information Systems Management, Dec 2022. GPA 3.91." },
-      { name: "University of Pennsylvania", detail: "BSE in Computer Science, minor in Economics, May 2018." },
+      { name: "Carnegie Mellon University", detail: "Master of Information Systems Management, Dec 2022. GPA 3.91.", number: "02" },
+      { name: "University of Pennsylvania", detail: "BSE in Computer Science, minor in Economics, May 2018.", number: "01" },
     ],
   },
 ];

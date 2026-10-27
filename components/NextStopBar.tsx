@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react";
 import type { Line } from "@/app/content";
+import { StationNumber } from "@/components/Signs";
 
-type Stop = { id: string; short: string; bullet: string; line: Line };
+type Stop = { id: string; short: string; line: Line; number?: string };
 
 /**
  * A train's next-stop display: once the sign scrolls away, a bar follows the reader
@@ -47,8 +48,10 @@ export default function NextStopBar({ stops, email }: { stops: Stop[]; email: st
           Roger Luo
         </a>
         <p className="ns-now">
-          <span className={`bullet bullet-sm b-${now.line}`} aria-hidden="true">
-            {now.bullet}
+          <span className="ns-mark" aria-hidden="true">
+            {stops.map((s, i) => (
+              <StationNumber key={s.id} line={s.line} number={s.number} className={i === current ? "is-current" : undefined} />
+            ))}
           </span>
           <span>
             <span className="ns-label">Now </span>
@@ -65,11 +68,12 @@ export default function NextStopBar({ stops, email }: { stops: Stop[]; email: st
               <li key={s.id}>
                 <a
                   href={`#${s.id}`}
-                  className={`bullet bullet-sm b-${s.line}${i === current ? " is-current" : ""}`}
+                  className={`route${i === current ? " is-current" : ""}`}
                   aria-label={s.short}
+                  title={s.short}
                   aria-current={i === current ? "location" : undefined}
                 >
-                  {s.bullet}
+                  <StationNumber line={s.line} number={s.number} />
                 </a>
               </li>
             ))}

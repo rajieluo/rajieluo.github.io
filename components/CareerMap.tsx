@@ -1,18 +1,20 @@
-// The career drawn as a transit line: education blue, work green, product orange.
-// Desktop gets the drawn map; phones get the same route as a vertical list.
+// The career drawn as a JR-style line map: education sky blue, work yellow-green, product orange.
+// Each station carries its JR-style station number; JPMorgan Chase, where Roger is now, is the
+// hub with its three-letter code. Desktop gets the drawn map; phones get the same route as a list.
 
-const BLUE = "#5b8cff";
-const GREEN = "#22b573";
-const ORANGE = "#ff7a3d";
+import type { Line } from "@/app/content";
+import { HUB_CENTRE, HubSign, StationNumber } from "@/components/Signs";
 
-type Seg = { d: string; color: string; delay: number };
+const colour: Record<Line, string> = { work: "var(--work)", edu: "var(--edu)", prod: "var(--prod)" };
+
+type Seg = { d: string; line: Line; delay: number };
 const segments: Seg[] = [
-  { d: "M70 180 H400 L440 120", color: BLUE, delay: 0 },
-  { d: "M440 120 H640 L680 180", color: GREEN, delay: 0.25 },
-  { d: "M680 180 H790 L830 120", color: BLUE, delay: 0.5 },
-  { d: "M748 180 V232", color: GREEN, delay: 0.62 },
-  { d: "M830 120 H1188", color: GREEN, delay: 0.75 },
-  { d: "M1090 120 L1130 64 H1188", color: ORANGE, delay: 1.05 },
+  { d: "M70 180 H400 L440 120", line: "edu", delay: 0 },
+  { d: "M440 120 H640 L680 180", line: "work", delay: 0.25 },
+  { d: "M680 180 H790 L830 120", line: "edu", delay: 0.5 },
+  { d: "M748 180 V236", line: "work", delay: 0.62 },
+  { d: "M830 120 H1180", line: "work", delay: 0.75 },
+  { d: "M1080 120 L1120 176 H1176", line: "prod", delay: 1.05 },
 ];
 
 type Stop = {
@@ -21,28 +23,30 @@ type Stop = {
   detail: string;
   x: number;
   y: number;
-  color: string;
+  line: Line;
+  number: string;
+  /** Square size in map units. */
+  size: number;
   label: { x: number; nameY: number; detailY: number; end?: boolean; big?: boolean };
   delay: number;
-  small?: boolean;
-  interchange?: boolean;
+  hub?: string;
 };
 
 const stops: Stop[] = [
-  { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", x: 70, y: 180, color: BLUE, label: { x: 70, nameY: 222, detailY: 245 }, delay: 0.1 },
-  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", x: 440, y: 120, color: GREEN, label: { x: 440, nameY: 84, detailY: 62 }, delay: 0.35 },
-  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022", x: 680, y: 180, color: BLUE, label: { x: 664, nameY: 222, detailY: 245, end: true }, delay: 0.6 },
-  { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, color: GREEN, label: { x: 768, nameY: 242, detailY: 263 }, delay: 0.72, small: true },
-  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", x: 831, y: 120, color: GREEN, label: { x: 815, nameY: 84, detailY: 62, big: true }, delay: 0.85, interchange: true },
-  { href: "#cardcata", name: "CardCata", detail: "Branch, 2026", x: 1188, y: 64, color: ORANGE, label: { x: 1166, nameY: 30, detailY: 50, end: true }, delay: 1.25 },
+  { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", x: 70, y: 180, line: "edu", number: "01", size: 44, label: { x: 48, nameY: 230, detailY: 252 }, delay: 0.1 },
+  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", x: 440, y: 120, line: "work", number: "01", size: 44, label: { x: 418, nameY: 82, detailY: 60 }, delay: 0.35 },
+  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022", x: 680, y: 180, line: "edu", number: "02", size: 44, label: { x: 702, nameY: 230, detailY: 252, end: true }, delay: 0.6 },
+  { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, line: "work", number: "02", size: 36, label: { x: 776, nameY: 236, detailY: 257 }, delay: 0.72 },
+  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", x: 830, y: 120, line: "work", number: "03", size: 58, label: { x: 801, nameY: 62, detailY: 40, big: true }, delay: 0.85, hub: "JPM" },
+  { href: "#cardcata", name: "CardCata", detail: "Branch, 2026", x: 1176, y: 176, line: "prod", number: "01", size: 44, label: { x: 1198, nameY: 230, detailY: 252, end: true }, delay: 1.25 },
 ];
 
-const listStops = [
-  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", line: "work" },
-  { href: "#cardcata", name: "CardCata", detail: "Founder, 2026 to now", line: "prod" },
-  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022, with an Amazon internship", line: "edu" },
-  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", line: "work" },
-  { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", line: "edu" },
+const listStops: { href: string; name: string; detail: string; line: Line; number: string }[] = [
+  { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", line: "work", number: "03" },
+  { href: "#cardcata", name: "CardCata", detail: "Founder, 2026 to now", line: "prod", number: "01" },
+  { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022, with an Amazon internship", line: "edu", number: "02" },
+  { href: "#sbb", name: "SBB Research Group", detail: "2018 to 2021", line: "work", number: "01" },
+  { href: "#education", name: "Penn", detail: "BSE, 2014 to 2018", line: "edu", number: "01" },
 ];
 
 export default function CareerMap() {
@@ -59,17 +63,19 @@ export default function CareerMap() {
       >
         <g className="lines">
           {segments.map((s) => (
-            <path key={s.d} d={s.d} pathLength={1} style={{ stroke: s.color, animationDelay: `${s.delay}s` }} />
+            <path key={s.d} d={s.d} pathLength={1} style={{ stroke: colour[s.line], animationDelay: `${s.delay}s` }} />
           ))}
         </g>
-        <rect className="terminus" x={1182} y={102} width={12} height={36} rx={3} style={{ fill: GREEN, animationDelay: "1.15s" }} />
+        <rect className="terminus" x={1174} y={102} width={12} height={36} rx={3} style={{ fill: colour.work, animationDelay: "1.15s" }} />
         {stops.map((s) => (
           <a key={s.name} href={s.href} className="stop-link" style={{ animationDelay: `${s.delay}s` }}>
-            {s.interchange ? (
-              <rect className="ring" x={s.x - 16} y={s.y - 16} width={32} height={32} rx={16} style={{ stroke: s.color, strokeWidth: 8 }} />
-            ) : (
-              <circle className="ring" cx={s.x} cy={s.y} r={s.small ? 9 : 11} style={{ stroke: s.color }} />
-            )}
+            <g className="mark">
+              {s.hub ? (
+                <HubSign code={s.hub} line={s.line} number={s.number} size={s.size} x={s.x - s.size / 2} y={s.y - s.size * HUB_CENTRE} />
+              ) : (
+                <StationNumber line={s.line} number={s.number} size={s.size} x={s.x - s.size / 2} y={s.y - s.size / 2} />
+              )}
+            </g>
             <text className={`n${s.label.end ? " end" : ""}${s.label.big ? " big" : ""}`} x={s.label.x} y={s.label.nameY}>
               {s.name}
             </text>
@@ -82,6 +88,7 @@ export default function CareerMap() {
       <ol className="map-list" aria-label="Career map">
         {listStops.map((s) => (
           <li key={s.name} className={`ml-${s.line}`}>
+            <StationNumber line={s.line} number={s.number} className="ml-mark" />
             <a href={s.href}>{s.name}</a>
             <span>{s.detail}</span>
           </li>

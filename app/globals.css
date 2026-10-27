@@ -1,4 +1,4 @@
-/* Career line: station signage navy, white map ground, three line colours that mean something. */
+/* Career line: station signage navy, white map ground, and three JR line colours that mean something. */
 :root {
   --ground: #ffffff;
   --ink: #121619;
@@ -7,14 +7,11 @@
   --sign-2: #c3ccd6;
   --tint: #f1f4f6;
 
-  /* Lines on white */
-  --work: #0f7b4d;
-  --edu: #1f4fbf;
-  --prod: #c2410c;
-  /* The same lines, brightened for the navy sign */
-  --work-d: #22b573;
-  --edu-d: #5b8cff;
-  --prod-d: #ff7a3d;
+  /* JR East line colours, one value on navy and white alike: work is the Yamanote
+     yellow-green, education the Keihin-Tohoku sky blue, CardCata the Chuo orange */
+  --work: #80c241;
+  --edu: #00b2e5;
+  --prod: #f15a22;
 
   --pad: clamp(20px, 4vw, 56px);
   --max: 1240px;
@@ -41,27 +38,42 @@ body {
   -webkit-font-smoothing: antialiased;
   font-variant-numeric: lining-nums;
 }
-::selection { background: var(--work); color: #fff; }
+::selection { background: var(--work); color: var(--ink); }
+p, li { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 2px; }
-a:focus-visible, button:focus-visible { outline: 3px solid var(--prod-d); outline-offset: 3px; }
-/* On white ground the lit orange is too pale for a focus ring; use the deep orange there */
-main a:focus-visible, .key a:focus-visible { outline-color: var(--prod); }
+/* Chuo orange passes 3:1 on both navy and white, so one focus ring serves the whole page */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--prod); outline-offset: 3px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
 
-/* Route bullets */
-.bullet {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 44px; height: 44px; border-radius: 50%;
-  font-weight: 800; font-size: var(--t-lead); line-height: 1; padding-top: 3px;
-  color: #fff; text-decoration: none;
-  transition: transform 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+/* JR-style station signs (components/Signs.tsx). Their lettering is drawn in SVG units and
+   scales with the sign, like the letters on a printed station number. */
+.sn, .hub { display: block; flex: none; height: auto; overflow: visible; }
+.sn { aspect-ratio: 1; }
+.hub { aspect-ratio: 112 / 142; }
+.l-work { --c: var(--work); }
+.l-edu { --c: var(--edu); }
+.l-prod { --c: var(--prod); }
+.sn-frame { fill: #fff; stroke: var(--c); stroke-width: 11px; }
+.sn text, .hub text { font-family: var(--font-overpass), system-ui, sans-serif; font-weight: 800; text-anchor: middle; }
+.sn-code { font-size: 27px; fill: var(--ink); letter-spacing: 0.5px; }
+.sn-num { font-size: 42px; fill: var(--ink); }
+.sn-solo { font-size: 40px; }
+.hub-plate { fill: var(--ink); }
+.hub-code { font-size: 26px; fill: #fff; letter-spacing: 2.5px; }
+/* On the navy map a black plate would vanish: give it a white keyline */
+.map-svg .hub-plate { stroke: #fff; stroke-width: 4px; }
+/* Station numbers as links: on the sign and in the next-stop bar */
+.route { display: block; border-radius: 9px; transition: transform 0.25s var(--ease-out), opacity 0.25s; }
+.route:hover { transform: scale(1.08); }
+.route .sn { width: 44px; }
+/* Three-letter station codes as links: in the skills key */
+.code {
+  display: inline-flex; align-items: center; height: 30px; padding: 3px 9px 0; border-radius: 6px;
+  background: var(--ink); color: #fff; font-size: var(--t-small); font-weight: 800; letter-spacing: 0.08em;
+  text-decoration: none; transition: transform 0.25s var(--ease-out);
 }
-.bullet:hover { transform: scale(1.08); }
-.b-work { background: var(--work); }
-.b-edu { background: var(--edu); }
-.b-prod { background: var(--prod); }
-.bullet-sm { width: 32px; height: 32px; font-size: var(--t-small); padding-top: 2px; }
+.code:hover { transform: scale(1.06); }
 
 /* The station sign */
 .sign { background: var(--sign); color: #fff; }
@@ -87,22 +99,20 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .map { padding: clamp(8px, 2vw, 24px) 0 clamp(40px, 5vw, 64px); }
 .map-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .map-svg .lines path { fill: none; stroke-width: 12px; stroke-linecap: round; stroke-linejoin: round; }
-.map-svg .ring { fill: var(--sign); stroke-width: 7px; }
 .map-svg text { font-family: var(--font-overpass), system-ui, sans-serif; }
 .map-svg text.n { font-size: 18px; font-weight: 800; fill: #fff; transition: fill 0.2s; }
 .map-svg text.n.big { font-size: 22px; }
 .map-svg text.y { font-size: 15px; fill: var(--sign-2); }
 .map-svg text.end { text-anchor: end; }
-.map-svg .stop-link:hover text.n, .map-svg .stop-link:focus-visible text.n { fill: #ffb48a; }
-.map-svg .stop-link:focus-visible .ring { stroke-width: 10px; }
+.map-svg .stop-link:hover text.n, .map-svg .stop-link:focus-visible text.n { fill: #ffbfa6; }
 .map-list { display: none; }
 
 /* Signature: the line draws itself, then the stations arrive */
 @media (prefers-reduced-motion: no-preference) {
   .map-svg .lines path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 0.7s var(--ease-out) forwards; }
   .map-svg .stop-link, .map-svg .terminus { opacity: 0; animation: arrive 0.45s var(--ease-out) forwards; }
-  .map-svg .stop-link .ring, .map-svg .terminus { transform-box: fill-box; transform-origin: center; }
-  .map-svg .stop-link .ring { animation: pop 0.5s var(--ease-out) backwards; animation-delay: inherit; }
+  .map-svg .stop-link .mark, .map-svg .terminus { transform-box: fill-box; transform-origin: center; }
+  .map-svg .stop-link .mark { animation: pop 0.5s var(--ease-out) backwards; animation-delay: inherit; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @keyframes arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -116,22 +126,23 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .line-prod { --c: var(--prod); }
 .rail { position: relative; }
 .rail::before { content: ""; position: absolute; left: 30px; top: 0; bottom: 0; width: 12px; background: var(--c); transform-origin: top; }
-.rail .dot { position: absolute; left: 18px; top: calc(var(--lh) / 2 - 18px); width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 8px solid var(--c); }
-.rail .dot.big { left: 12px; top: calc(var(--lh) / 2 - 24px); width: 48px; height: 48px; border-width: 10px; }
+/* The station number sits on the rail, centred on the heading's first line (--lh), so it stays
+   level with the name when the name wraps. On a hub sign the number sits below the code plate (--cy). */
+.rail .mark { position: absolute; left: calc(36px - var(--w) / 2); top: calc(var(--lh) / 2 - var(--cy)); width: var(--w); }
+.rail .sn.mark { --w: 56px; --cy: calc(var(--w) / 2); }
+.rail .hub.mark { --w: 64px; --cy: calc(var(--w) * 86 / 112); }
+.local .rail .sn.mark { --w: 44px; }
+.local .rail .hub.mark { --w: 52px; }
 .stops > .stop:last-child .rail::after { content: ""; position: absolute; left: 16px; bottom: 0; width: 40px; height: 12px; border-radius: 3px; background: var(--c); }
 .stop .body { padding: 0 0 clamp(96px, 10vw, 140px); }
-/* The bullet sits on the heading's first line, so it stays level with the rail's ring when the name wraps */
-.stop h2 { margin: 0; font-size: var(--t-h2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; display: flex; align-items: flex-start; gap: 16px; }
-.stop h2 .bullet { flex: none; margin-top: calc((var(--lh) - 44px) / 2); }
-.stop h2 .bullet:hover { transform: none; }
-.local h2 .bullet { width: 36px; height: 36px; font-size: var(--t-body); margin-top: calc((var(--lh) - 36px) / 2); }
+.stop h2 { margin: 0; font-size: var(--t-h2); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; text-wrap: balance; }
 .meta { margin: 14px 0 0; color: var(--ink-2); display: flex; flex-wrap: wrap; gap: 4px 20px; }
 .meta strong { color: var(--ink); font-weight: 700; }
 .summary { margin: 22px 0 0; max-width: 44ch; font-size: var(--t-lead); line-height: 1.45; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr)); gap: 28px clamp(32px, 5vw, 72px); margin-top: 36px; }
 .facts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 18px; max-width: 62ch; }
 .facts li { position: relative; padding-left: 30px; }
-.facts li::before { content: ""; position: absolute; left: 0; top: 0.42em; width: 14px; height: 14px; border-radius: 50%; border: 4px solid var(--c); background: #fff; }
+.facts li::before { content: ""; position: absolute; left: 0; top: 0.4em; width: 15px; height: 15px; border-radius: 4px; border: 4px solid var(--c); background: #fff; }
 .facts strong { font-weight: 800; }
 .transfers-label { margin: 0 0 12px; font-weight: 700; }
 .transfers ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -142,7 +153,8 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .shot img { display: block; width: 100%; max-width: 300px; height: auto; aspect-ratio: 4 / 3; object-fit: cover; object-position: top; border-radius: 14px; background: var(--tint); }
 .shot figcaption { margin-top: 10px; font-size: var(--t-small); color: var(--ink-2); max-width: 300px; }
 .edu-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 28px 56px; margin-top: 28px; }
-.edu-row h3 { margin: 0; font-size: var(--t-h3); font-weight: 800; letter-spacing: -0.02em; line-height: 1.15; }
+.edu-row h3 { --lhf: 1.15; margin: 0; font-size: var(--t-h3); font-weight: 800; letter-spacing: -0.02em; line-height: var(--lhf); display: flex; align-items: flex-start; gap: 14px; }
+.edu-row h3 .sn { width: 40px; margin-top: calc((var(--lhf) * 1em - 40px) / 2); }
 .edu-row p { margin: 10px 0 0; }
 
 /* Skills, set like a map key */
@@ -151,7 +163,7 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .key .intro { margin: 16px 0 0; color: var(--ink-2); max-width: 56ch; }
 .key-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 32px 40px; margin-top: 44px; }
 .key-grid h3 { margin: 0 0 10px; font-size: var(--t-lead); font-weight: 800; }
-.key-grid .used { display: flex; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.key-grid .used { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
 .key-grid p { margin: 0; line-height: 1.6; }
 
 /* Close */
@@ -159,10 +171,10 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .end h2 { margin: 0; font-size: var(--t-h3); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .end .mail {
   display: inline-block; margin-top: 20px; font-size: clamp(24px, 6.2vw, 56px); font-weight: 800; letter-spacing: -0.02em;
-  text-decoration: none; border-bottom: 4px solid var(--prod-d); padding-bottom: 2px; overflow-wrap: anywhere;
+  text-decoration: none; border-bottom: 4px solid var(--prod); padding-bottom: 2px; overflow-wrap: anywhere;
   transition: color 0.2s;
 }
-.end .mail:hover { color: #ffd8c2; }
+.end .mail:hover { color: #ffbfa6; }
 .end .actions { margin-top: 36px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: clamp(80px, 10vw, 140px); font-size: var(--t-small); color: var(--sign-2); }
 .foot a { color: #fff; }
@@ -176,14 +188,15 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 .ns-inner { display: flex; align-items: center; gap: 12px 24px; min-height: 64px; }
 .ns-home { font-weight: 700; text-decoration: none; white-space: nowrap; }
 .ns-now { margin: 0; display: flex; align-items: center; gap: 10px 14px; flex: 1; min-width: 0; font-weight: 700; }
-.ns-now > span:not(.bullet) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ns-now > span:not(.ns-mark) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ns-mark { display: flex; flex: none; }
+.ns-mark .sn { width: 40px; }
+.ns-mark .sn:not(.is-current) { display: none; }
 .ns-label { color: var(--sign-2); font-weight: 400; }
 .ns-next { color: #e8edf2; font-weight: 400; }
 .ns-routes ul { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.ns-routes .b-work:not(.is-current) { background: color-mix(in srgb, var(--work) 55%, var(--sign)); }
-.ns-routes .b-edu:not(.is-current) { background: color-mix(in srgb, var(--edu) 55%, var(--sign)); }
-.ns-routes .b-prod:not(.is-current) { background: color-mix(in srgb, var(--prod) 55%, var(--sign)); }
-.ns-routes .bullet.is-current { box-shadow: 0 0 0 3px var(--sign), 0 0 0 5px #fff; }
+.ns-routes .route .sn { width: 36px; }
+.ns-routes .route.is-current { outline: 2px solid #fff; outline-offset: 3px; }
 .ns-mail { display: inline-flex; align-items: center; height: 40px; padding: 3px 18px 0; border-radius: 999px; background: #fff; color: var(--sign); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .ns-mail:hover { background: #dfe6ec; }
 
@@ -193,8 +206,8 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   [data-reveal="pending"] .rv { opacity: 0; transform: translateY(24px); }
   [data-reveal] .rail::before { transition: transform 0.9s var(--ease-out); }
   [data-reveal="pending"] .rail::before { transform: scaleY(0); }
-  [data-reveal] .rail .dot { transition: transform 0.45s var(--ease-out); }
-  [data-reveal="pending"] .rail .dot { transform: scale(0.3); }
+  [data-reveal] .rail .mark { transition: transform 0.45s var(--ease-out); }
+  [data-reveal="pending"] .rail .mark { transform: scale(0.3); }
 }
 
 @media (max-width: 900px) {
@@ -214,30 +227,30 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
 @media (max-width: 900px) {
   .map-svg { display: none; }
   .map-list { display: block; margin: 0; padding: 0; list-style: none; }
-  .map-list li { --c: var(--work-d); position: relative; padding: 0 0 22px 44px; }
-  .map-list li.ml-edu { --c: var(--edu-d); }
-  .map-list li.ml-prod { --c: var(--prod-d); }
-  .map-list li::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: -6px; width: 8px; background: var(--c); }
-  .map-list li:last-child::before { bottom: auto; height: 18px; }
-  .map-list li::after { content: ""; position: absolute; left: 4px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--sign); border: 6px solid var(--c); }
+  .map-list li { --c: var(--work); position: relative; padding: 4px 0 26px 56px; }
+  .map-list li.ml-edu { --c: var(--edu); }
+  .map-list li.ml-prod { --c: var(--prod); }
+  .map-list li::before { content: ""; position: absolute; left: 14px; top: 18px; bottom: -18px; width: 8px; background: var(--c); }
+  .map-list li:last-child::before { display: none; }
+  .map-list .ml-mark { position: absolute; left: 0; top: 0; width: 36px; }
   /* CardCata is a branch: the green trunk runs past it and an orange stub leads to its station */
-  .map-list li.ml-prod { padding-left: 84px; }
-  .map-list li.ml-prod::before { background: var(--work-d); }
-  .map-list li.ml-prod::after { left: 40px; }
-  .map-list li.ml-prod > a::before { content: ""; position: absolute; left: 15px; top: 11px; width: 30px; height: 8px; border-radius: 4px; background: var(--prod-d); }
+  .map-list li.ml-prod { padding-left: 96px; }
+  .map-list li.ml-prod::before { background: var(--work); }
+  .map-list li.ml-prod .ml-mark { left: 44px; }
+  .map-list li.ml-prod > a::before { content: ""; position: absolute; left: 18px; top: 14px; width: 28px; height: 8px; background: var(--prod); }
   .map-list a { font-weight: 800; text-decoration: none; color: #fff; }
-  .map-list a:hover { color: #ffb48a; }
+  .map-list a:hover { color: #ffbfa6; }
   .map-list span { display: block; font-size: var(--t-small); color: var(--sign-2); }
 }
 @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
   .map-list li::before { transform-origin: top; animation: grow 0.45s var(--ease-out) backwards; }
-  .map-list li::after { animation: pop 0.4s var(--ease-out) backwards; }
+  .map-list .ml-mark { animation: pop 0.4s var(--ease-out) backwards; }
   .map-list li.ml-prod > a::before { transform-origin: left; animation: grow-x 0.35s var(--ease-out) backwards; }
-  .map-list li:nth-child(1)::before, .map-list li:nth-child(1)::after { animation-delay: 0.1s; }
-  .map-list li:nth-child(2)::before, .map-list li:nth-child(2)::after, .map-list li:nth-child(2) > a::before { animation-delay: 0.35s; }
-  .map-list li:nth-child(3)::before, .map-list li:nth-child(3)::after { animation-delay: 0.6s; }
-  .map-list li:nth-child(4)::before, .map-list li:nth-child(4)::after { animation-delay: 0.85s; }
-  .map-list li:nth-child(5)::before, .map-list li:nth-child(5)::after { animation-delay: 1.1s; }
+  .map-list li:nth-child(1)::before, .map-list li:nth-child(1) .ml-mark { animation-delay: 0.1s; }
+  .map-list li:nth-child(2)::before, .map-list li:nth-child(2) .ml-mark, .map-list li:nth-child(2) > a::before { animation-delay: 0.35s; }
+  .map-list li:nth-child(3)::before, .map-list li:nth-child(3) .ml-mark { animation-delay: 0.6s; }
+  .map-list li:nth-child(4)::before, .map-list li:nth-child(4) .ml-mark { animation-delay: 0.85s; }
+  .map-list li:nth-child(5)::before, .map-list li:nth-child(5) .ml-mark { animation-delay: 1.1s; }
 }
 @keyframes grow { from { transform: scaleY(0); } to { transform: none; } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: none; } }
@@ -246,14 +259,15 @@ h1 { margin: 0; font-size: var(--t-display); font-weight: 800; letter-spacing: -
   .stop h2, .edu-row h3 { line-height: 1.08; }
   .stop { --lh: calc(var(--t-h2) * 1.08); }
   .stop.local { --lh: calc(var(--t-h3) * 1.08); }
-  .stop h2 { gap: 12px; }
-  .stop h2 .bullet { width: 36px; height: 36px; font-size: var(--t-body); margin-top: calc((var(--lh) - 36px) / 2); }
+  .edu-row h3 { --lhf: 1.08; }
   .rail::before { left: 14px; width: 8px; }
-  .rail .dot, .rail .dot.big { left: 4px; top: calc(var(--lh) / 2 - 14px); width: 28px; height: 28px; border-width: 6px; }
+  .rail .mark { left: calc(18px - var(--w) / 2); }
+  .rail .sn.mark, .local .rail .sn.mark { --w: 38px; }
+  .rail .hub.mark, .local .rail .hub.mark { --w: 44px; }
   .ns-next { display: none; }
   .ns-home { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .bullet, .btn, .nextstop { transition: none; }
+  .route, .code, .btn, .nextstop { transition: none; }
 }
