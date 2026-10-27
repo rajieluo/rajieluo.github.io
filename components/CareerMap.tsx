@@ -38,7 +38,7 @@ const stops: Stop[] = [
   { href: "#education", name: "Carnegie Mellon", detail: "MISM, 2021 to 2022", x: 680, y: 180, line: "edu", number: "02", size: 44, label: { x: 702, nameY: 230, detailY: 252, end: true }, delay: 0.6 },
   { href: "#amazon", name: "Amazon", detail: "Intern, 2022", x: 748, y: 236, line: "work", number: "02", size: 36, label: { x: 776, nameY: 236, detailY: 257 }, delay: 0.72 },
   { href: "#jpmorgan", name: "JPMorgan Chase", detail: "2023 to now", x: 830, y: 120, line: "work", number: "03", size: 58, label: { x: 801, nameY: 62, detailY: 40, big: true }, delay: 0.85, hub: "JPM" },
-  { href: "#cardcata", name: "CardCata", detail: "Branch, 2026", x: 1176, y: 176, line: "prod", number: "01", size: 44, label: { x: 1198, nameY: 230, detailY: 252, end: true }, delay: 1.25 },
+  { href: "#cardcata", name: "CardCata", detail: "Project, 2026", x: 1176, y: 176, line: "prod", number: "01", size: 44, label: { x: 1198, nameY: 230, detailY: 252, end: true }, delay: 1.25 },
 ];
 
 const listStops: { href: string; name: string; detail: string; line: Line; number: string }[] = [
