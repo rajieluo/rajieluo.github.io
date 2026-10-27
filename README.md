@@ -27,11 +27,9 @@ npm run lint
 
 ## Deploy
 
-`npm run build` produces plain HTML, CSS and JS in `out/`, so any static host works:
+The site is published to GitHub Pages at <https://rajieluo.github.io> by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml): every push to `main` lints, builds the static export and deploys `out/`. One-time setup in the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 
-- **Vercel or Netlify:** import the repo; the build command is `npm run build` and the output folder is `out`.
-- **GitHub Pages at your own domain or `<user>.github.io`:** publish the `out/` folder.
-- **GitHub Pages under a project path** (`<user>.github.io/portfolio`): add `basePath: "/portfolio"` to `next.config.ts` first, then publish `out/`.
+`npm run build` produces plain HTML, CSS and JS in `out/`, so any static host also works (Vercel or Netlify: build command `npm run build`, output folder `out`). If the site moves to a project path such as `<user>.github.io/portfolio`, the workflow passes that path to the build as `PAGES_BASE_PATH`; to build for one by hand, run `PAGES_BASE_PATH=/portfolio npm run build`.
 
 ## How it is built
 
