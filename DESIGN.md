@@ -164,9 +164,9 @@ A signage palette: one deep navy, white, a cool tint, and three JR line colours 
 
 A single centred container (1240px max, clamp(20px, 4vw, 56px) gutters). Each station section is a two-column grid: a 72px rail column (40px on phones) and the body. Inside the body, facts and the "Built with" transfers sit in an auto-fit grid (min 360px) that stacks on narrow screens. Stations are separated by clamp(96px, 10vw, 140px); the skills key and the close are full-width bands.
 
-The career map is drawn as an SVG on a 1200 by 270 coordinate field. Between 901 and 1080px its labels are set larger so they still read once scaled; at 900px and below it becomes a vertical route list that keeps CardCata as a branch off the green trunk. The next-stop bar hides "Next" between 901 and 1080px (while its route numbers show), its route numbers at 900px and below, and its wordmark, "Next" and the "Now" label at 760px and below, where its gaps tighten; at 420px and below the station name drops to label size, so it does not truncate down to 340px.
+The career map is drawn as an SVG on a 1200 by 270 coordinate field. Between 901 and 1080px its labels are set larger so they still read once scaled; at 900px and below it becomes a vertical route list that keeps CardCata as a branch off the green trunk. The next-stop bar hides "Next" between 901 and 1080px (while its route numbers show) and between 761 and 800px, its route numbers at 900px and below, and its wordmark, "Next" and the "Now" label at 760px and below, where its gaps tighten; at 420px and below the station name drops to label size, so it does not truncate down to 340px.
 
-CardCata's "Built with" stack and its screenshot share the second column (`.side`), the screenshot 168px wide beside its caption. When facts and side stack into one column (a container query on `.cols`, under 792px), the stack sits beside the screenshot and the caption gives way (the image's alt text carries it); under a 600px column the screenshot is 120px; under 380px, on phones, it is left out. These steps keep CardCata no taller than JPMorgan Chase's stop, except by its three-line summary at a few in-between widths (about 11px at 700 and 1080px).
+CardCata's "Built with" stack and its screenshot share the second column (`.side`), the screenshot 168px wide beside its caption. When facts and side stack into one column (a container query on `.cols`, under 792px), the stack sits beside the screenshot and the caption is dropped (the image keeps its alt text); under a 640px column the screenshot is 120px; under 500px, on phones, it is left out. Measured with the screenshot loaded, from 320 to 1440px, CardCata is no taller than JPMorgan Chase's stop except where its longer summary takes an extra line: 11px at 700, 761 and 1080px, and 43px at 340px, where its meta line also wraps. Shortening the CardCata summary would close that.
 
 ## Elevation & Depth
 
@@ -190,7 +190,7 @@ Rounded squares from JR signage: station numbers (14 of 100 units at the corner)
 ### Station numbers (signature symbol)
 - **Style:** a rounded square with an 11% frame in the line colour, white inside, the two-letter line code (WO work, ED education, PR product, as JY is JR's Yamanote line) over a two-digit stop number, both in Ink 800. A square with the line code alone is the line symbol, used for the Education section, which covers two schools.
 - **Numbering:** stops are numbered along their own line in the order they happened: ED 01 Penn, ED 02 Carnegie Mellon; WO 01 SBB, WO 02 Amazon, WO 03 JPMorgan Chase; PR 01 CardCata.
-- **Placement:** on the sign (44px links), on the rail at each section (56px; 44px for small stops; 38px on phones), before each school name (40px), on the map (50 units; Amazon 42), in the phone route list (36px) and in the next-stop bar (40px "now", 36px links).
+- **Placement:** on the sign (44px links), on the rail at each section (56px; 44px for small stops; 38px on phones), before each school name (40px), on the map (50 units; Amazon 46), in the phone route list (36px) and in the next-stop bar (40px "now", 36px links).
 - **States:** linked numbers scale to 1.08 on hover; in the next-stop bar the current stop gets a 2px white outline.
 
 ### Hub signs
@@ -211,11 +211,11 @@ Rounded squares from JR signage: station numbers (14 of 100 units at the corner)
 ### Career map
 - **Style:** 12px lines with round caps and joins; a station number at every stop and the JPM hub sign at JPMorgan Chase; names in 18px 800 white (JPMorgan Chase at 22px); details in 15px Signage Mist. The CardCata branch leaves the work line at 2026 and drops to its own station.
 - **Motion:** on load each segment draws in sequence (0.7s each, staggered), then stations arrive with a small pop; the phone route list draws the same way, rail by rail. Every station label is a link to its section, and its focus ring outlines the whole stop.
-- **Phone route list:** newest first; each trunk segment takes the colour of the older station it leads down to, as on the drawn map, and CardCata hangs off the trunk on an orange stub.
+- **Phone route list:** newest first; each trunk segment takes the colour of the older station it leads down to, as on the drawn map, except that the green work line runs from WO 03 on to the CardCata junction and the trunk turns blue below it; CardCata hangs off that green stretch on an orange stub.
 
 ### Next-stop bar
 - **Style:** a navy bar fixed to the top once the sign scrolls away, like a train's next-stop display: wordmark, the current station's number with "Now" and "Next", the route's station numbers, and an Email me pill.
-- **Behaviour:** slides in over 0.35s; it is inert and off-screen while the sign is visible. Past the last station (skills key and contact) it keeps the last stop lit with "Next Get in touch".
+- **Behaviour:** slides in over 0.35s; it is inert and off-screen while the sign is visible. It arrives once less than 72px of the sign remains, so a jump that leaves a sliver of sign still brings it in. Past the last station (skills key and contact) it keeps the last stop lit with "Next Get in touch".
 
 ## Do's and Don'ts
 
